@@ -2,8 +2,8 @@
  * Gallery Layout
  *
  * The Built Projects building has an inside: a classic museum hall where each
- * project hangs as a painting. Walking into the marker outside fades you in
- * here (see index.tsx). Like world.ts this is plain data; museum.tsx renders
+ * project hangs as a painting. Pressing Enter in the marker outside fades you
+ * in here (see index.tsx). Like world.ts this is plain data; museum.tsx renders
  * it, player.tsx collides with it and the radar draws it.
  *
  * The hall has its own coordinates: entrance wall at z = -HALL.d / 2,
@@ -74,7 +74,7 @@ export interface SpotDef {
 export const GUESTBOOK = { x: -5.4, z: -8.6 };
 export const GUARD = { x: 5.6, z: -9, heading: -1.36 };
 // A step in front of the door, not touching it
-export const EXIT = { x: 0, z: -HZ + 1.7, radius: 0.9 };
+export const EXIT = { x: 0, z: -HZ + 1.7, radius: 0.9, color: "#f0b53b" };
 /** Where you appear when you walk in. */
 export const GALLERY_SPAWN = { x: 0, z: -HZ + 4, heading: 0 };
 

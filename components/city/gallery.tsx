@@ -420,7 +420,7 @@ function ExitMarker({ store }: { store: GameStore }) {
     <group position={[EXIT.x, 0.01, EXIT.z]}>
       <mesh ref={cyl} position={[0, 0.6, 0]} renderOrder={2}>
         <cylinderGeometry args={[EXIT.radius, EXIT.radius, 1.2, 24, 1, true]} />
-        <meshBasicMaterial color="#f0b53b" map={markerTexture()} transparent opacity={0.7} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial color={EXIT.color} map={markerTexture()} transparent opacity={0.7} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
     </group>
   );

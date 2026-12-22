@@ -256,15 +256,25 @@ export function GallerySpotCard({ id, touch, compact }: { id: string; touch: boo
 
 interface TouchControlsProps {
   store: GameStore;
-  nearZone: ZoneId | null;
+  /** Colour of the marker you're standing in; null hides the ENTER button. */
+  enterColor: string | null;
   onInteract: () => void;
 }
 
-export function TouchControls({ store, nearZone, onInteract }: TouchControlsProps) {
-  const zone = ZONES.find((z) => z.id === nearZone);
+/** ENTER on the left (only while in a marker), joystick on the right. */
+export function TouchControls({ store, enterColor, onInteract }: TouchControlsProps) {
   return (
     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-5 pb-[max(24px,env(safe-area-inset-bottom))] pointer-events-none">
-      <div className="pointer-events-auto">
+      {enterColor && (
+        <button
+          onClick={onInteract}
+          className="pointer-events-auto w-24 h-24 rounded-full border-4 border-black font-gta text-[22px] text-black shadow-[0_4px_12px_rgba(0,0,0,0.5)] animate-in zoom-in-50 duration-200 active:scale-95 transition-transform"
+          style={{ background: enterColor }}
+        >
+          ENTER
+        </button>
+      )}
+      <div className="pointer-events-auto ml-auto">
         <Joystick
           onMove={(x, y) => {
             trackOnce("first_move", { input: "joystick" }, "first_move");
@@ -277,15 +287,6 @@ export function TouchControls({ store, nearZone, onInteract }: TouchControlsProp
           }}
         />
       </div>
-      {zone && (
-        <button
-          onClick={onInteract}
-          className="pointer-events-auto w-24 h-24 rounded-full border-4 border-black font-gta text-[22px] text-black shadow-[0_4px_12px_rgba(0,0,0,0.5)] animate-in zoom-in-50 duration-200 active:scale-95 transition-transform"
-          style={{ background: zone.color }}
-        >
-          ENTER
-        </button>
-      )}
     </div>
   );
 }

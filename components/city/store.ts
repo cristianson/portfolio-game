@@ -34,8 +34,6 @@ export interface GameStore {
   travelling: boolean;
   /** Set after a teleport so the camera jumps instead of gliding across the map. */
   snapCamera: boolean;
-  /** A zone you just came out of; it only triggers again once you've stepped off it. */
-  blockedZone: ZoneId | null;
   nearZone: ZoneId | null;
   /** Gallery spot (painting, guestbook, guard, exit) you're standing at. */
   nearSpot: string | null;
@@ -56,7 +54,6 @@ export function createStore(): GameStore {
     location: "street",
     travelling: false,
     snapCamera: false,
-    blockedZone: null,
     nearZone: null,
     nearSpot: null,
     nearPickup: null,

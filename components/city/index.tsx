@@ -16,7 +16,7 @@ import { daylightAt, localNow } from "./daylight";
 import { isChristmas, seasonAt } from "./season";
 import { createStore, type Location, type Phase } from "./store";
 import { ROOM_ZONES, ZONES, type ZoneId } from "./world";
-import { GALLERY_SPAWN, SPOTS } from "./museum";
+import { EXIT, GALLERY_SPAWN, SPOTS } from "./museum";
 import { Radar } from "./radar";
 import { AreaName, GallerySpotCard, HelpBox, Key, MissionPassed, PickupCard, Stats, TouchControls } from "./hud";
 import { GALLERY, PROJECTS, SOCIALS } from "./content";
@@ -225,7 +225,6 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
           const zone = ZONES.find((z) => z.id === "PROJECTS")!;
           Object.assign(p, { x: zone.x + 0.9, z: zone.z + 2.2, heading: 0, speed: 0 });
           store.camYaw = 0;
-          store.blockedZone = "PROJECTS";
         }
         store.location = to;
         store.snapCamera = true;
@@ -282,7 +281,12 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
       window.open(SOCIALS.find((s) => s.name === "LinkedIn")!.url, "_blank", "noopener,noreferrer");
       return;
     }
-    if (store.nearZone && !ROOM_ZONES.includes(store.nearZone)) openZone(store.nearZone, "walk");
+    if (spot?.kind === "exit") {
+      travel("street");
+      return;
+    }
+    if (store.nearZone && ROOM_ZONES.includes(store.nearZone)) travel("gallery");
+    else if (store.nearZone) openZone(store.nearZone, "walk");
     else if (store.nearPickup) {
       const social = SOCIALS.find((s) => s.name === store.nearPickup);
       if (social) {
@@ -290,7 +294,7 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
         window.open(social.url, "_blank", "noopener,noreferrer");
       }
     }
-  }, [store, openZone]);
+  }, [store, openZone, travel]);
 
   // Grabbing any social pickup counts as finding the Socials section
   const onPickupChange = useCallback(
@@ -307,23 +311,14 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
 
   const onZoneChange = useCallback(
     (zone: ZoneId | null) => {
-      // Rooms open by walking in, like the interiors in GTA 3
-      if (zone && ROOM_ZONES.includes(zone)) {
-        travel("gallery");
-        return;
-      }
       setNearZone(zone);
       if (zone) haptic("selection");
     },
-    [haptic, travel]
+    [haptic]
   );
 
   const onSpotChange = useCallback(
     (id: string | null) => {
-      if (id === "exit") {
-        travel("street");
-        return;
-      }
       setNearSpot(id);
       if (!id) return;
       haptic("selection");
@@ -333,7 +328,7 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
       else if (spot?.kind === "guestbook") trackOnce("guestbook_near");
       else if (spot?.kind === "guard") trackOnce("guard_talk");
     },
-    [haptic, travel]
+    [haptic]
   );
 
   // Keyboard
@@ -369,6 +364,8 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
         return;
       }
       if (store.phase === "play" && isAction && !e.repeat) {
+        // At a marker Enter belongs to it, not to a HUD button that still has focus
+        if (store.nearZone || store.nearSpot === "exit") e.preventDefault();
         interact();
         return;
       }
@@ -394,18 +391,20 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
     };
   }, [store, ready, start, closePanel, interact, setPhase]);
 
-  const near = ZONES.find((z) => z.id === nearZone);
+  /** The marker you're standing in, on the street or by the gallery door. */
+  const zone = ZONES.find((z) => z.id === nearZone);
+  const marker = zone
+    ? { color: zone.color, verb: "visit", label: zone.label }
+    : nearSpot === "exit"
+      ? { color: EXIT.color, verb: "go back to", label: "the street" }
+      : null;
   const playing = phase === "play";
 
   let help: React.ReactNode = null;
-  if (playing && near) {
-    help = touch ? (
+  if (playing && marker) {
+    help = (
       <>
-        Tap <Key>ENTER</Key> to visit <span style={{ color: near.color }}>{near.label}</span>.
-      </>
-    ) : (
-      <>
-        Press <Key>ENTER</Key> to visit <span style={{ color: near.color }}>{near.label}</span>.
+        {touch ? "Tap" : "Press"} <Key>ENTER</Key> to {marker.verb} <span style={{ color: marker.color }}>{marker.label}</span>.
       </>
     );
   } else if (playing && introHelp) {
@@ -469,7 +468,7 @@ export default function DesignDistrict({ onFatal }: { onFatal?: () => void }) {
 
           {playing && nearSpot && <GallerySpotCard id={nearSpot} touch={touch} compact={compact} />}
 
-          {touch && playing && <TouchControls store={store} nearZone={nearZone} onInteract={interact} />}
+          {touch && playing && <TouchControls store={store} enterColor={marker?.color ?? null} onInteract={interact} />}
         </div>
       )}
 

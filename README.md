@@ -18,11 +18,11 @@ This portfolio breaks away from traditional static portfolios by presenting desi
 - **Seasons**: Blossom and flowers in spring; Hawaiian shirts, shorts, café parasols and a gelato cart in summer; yellow trees and falling leaves in autumn; snow on the ground, roofs and cars and in the air in winter. From 1 December to 6 January there's a Christmas tree in the park, fairy lights, wreaths, gifts and a Santa hat
 - **GTA 3 style HUD**: Rotating radar with section blips, the visitor's local time, cash and stars that track visited sections (progress is saved locally)
 - **Mission markers**: About Me, Case Studies and Built Projects each have a building and a glowing marker; visiting one for the first time pays out a "Mission Passed!"
-- **Projects Gallery**: Walk into the Built Projects marker and you fade into a classic museum hall. Each project hangs as a painting (its `cover` image from `content.ts`, a 16:10 WebP, or a title card until it has one), the newest as the centrepiece; stop at one and the camera frames it with a card linking to the project. An "In progress" sketch waits for the next project, and a bench and a plant fill the wall after it. A guard greets you, visitors wander and there's a guestbook (LinkedIn). Walk into the marker by the door to leave
+- **Projects Gallery**: Press Enter in the Built Projects marker and you fade into a classic museum hall. Each project hangs as a painting (its `cover` image from `content.ts`, a 16:10 WebP, or a title card until it has one), the newest as the centrepiece; stop at one and the camera frames it with a card linking to the project. An "In progress" sketch waits for the next project, and a bench and a plant fill the wall after it. A guard greets you, visitors wander and there's a guestbook (LinkedIn). Press Enter in the marker by the door to leave
 - **Social pickups**: LinkedIn, X and GitHub spin on the street like GTA 3 health/cash pickups; walk into one for a card with a "Go to …" link (or press Enter)
 - **Chase camera**: Swings in behind you whichever way you run, so the joystick (or WASD) steers you round corners with one thumb; drag the view to look around and it takes over again a moment later
 - **Pause menu**: Jump straight to any section without walking there
-- **Mobile first**: Portrait layout with an on-screen joystick and an ENTER button near markers
+- **Mobile first**: Portrait layout with an on-screen joystick on the right and an ENTER button on the left at every marker
 - **No 3D assets to download**: Every model is built from primitives and every texture is painted on a canvas at runtime
 - **Text version**: The whole portfolio is also in the page as plain HTML, for search engines and link previews, and it becomes the page when WebGL is missing, the game crashes or JavaScript is off
 - **Own analytics**: Cookie-less counts of what visitors do (sections, gallery, projects, socials, case studies) on a private `/stats` page; see [docs/analytics.md](docs/analytics.md)
@@ -30,7 +30,7 @@ This portfolio breaks away from traditional static portfolios by presenting desi
 ## 🎯 How to Play
 
 - **Desktop**: `WASD` / arrow keys to move, `Shift` to sprint, drag to look around, `Enter` / `Space` near a marker, `Esc` for the pause menu
-- **Mobile (portrait)**: on-screen joystick to move, drag the street to look around, tap `ENTER` near a marker
+- **Mobile (portrait)**: on-screen joystick (right) to move, drag the street to look around, tap `ENTER` (left) in a marker
 
 ## 🚀 Live Site
 

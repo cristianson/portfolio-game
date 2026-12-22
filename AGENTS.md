@@ -84,7 +84,7 @@ The game (`components/city/`). Every file opens with a comment saying what it do
   stay mounted and only one is visible, so walking in and out is instant (fade in `index.tsx`).
 - **Zones** (`world.ts` `ZONES`): `ABOUT`, `CASE_STUDIES`, `PROJECTS`, `SOCIALS`. Walking into
   a marker and pressing Enter opens a section page in `panel.tsx` (content from `sections.tsx`);
-  `PROJECTS` is a room (`ROOM_ZONES`), so walking into its marker fades you into the gallery.
+  `PROJECTS` is a room (`ROOM_ZONES`), so Enter in its marker fades you into the gallery (the marker by the gallery door works the same way out).
   Socials are found through the street pickups (`pickups.tsx`) or the pause menu.
 - **Coordinates.** Street: Y up, the street runs along Z (north = +Z), road x ∈ [-5, 5],
   sidewalks x ∈ [5, 9]. Gallery: its own coordinates, 16 × 22 m hall, entrance wall at
@@ -118,8 +118,8 @@ The game (`components/city/`). Every file opens with a comment saying what it do
 - `pnpm dev`, open `http://localhost:3000/?debug`, press Enter to start. `?debug` exposes the
   store as `window.__dd`, so you can teleport: `Object.assign(__dd.player, { x, z, heading })`,
   set `__dd.camYaw` (same as heading to look that way) and `__dd.snapCamera = true`.
-- Into the gallery: teleport onto the Built Projects marker (`x: -7.3, z: -4`), wait ~3 s.
-  Inside, **don't land on the exit marker** (`x: 0, z: -9.3`): it walks you straight out.
+- Into the gallery: teleport onto the Built Projects marker (`x: -7.3, z: -4`), press Enter, wait ~1 s.
+  Out again: Enter on the exit marker (`x: 0, z: -9.3`).
   Painting spots are 2.3 m in front of each painting.
 - `?time=22:30` and `?date=2026-12-24` preview any moment (night, winter, Christmas).
 - After changing textures or materials, **do a full reload**: hot reload can show a texture
@@ -132,7 +132,7 @@ The game (`components/city/`). Every file opens with a comment saying what it do
   comments explain why, not what. No Prettier config: keep the existing style and long lines.
 - Keep the early-2000s look: low-poly primitives, small canvas textures, `MeshLambertMaterial`,
   shared materials, instancing for repeated small things.
-- Mobile first: portrait layout, joystick, the ENTER button near markers; test both.
+- Mobile first: portrait layout, joystick on the right, the ENTER button on the left in markers; test both.
 - Analytics stay cookie-less and never send anything identifying (see `docs/analytics.md`).
   The site has no privacy note yet: the owner chose not to add one for now.
 - `Airbnb Listing Comparer.md` and `public transport tickets.md` are longer project write-ups

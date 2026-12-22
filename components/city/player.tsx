@@ -98,9 +98,6 @@ export function Player({ store, onZoneChange, onPickupChange, onSpotChange, seas
     for (const z of inside ? [] : MARKER_ZONES) {
       if (Math.hypot(p.x - z.x, p.z - z.z) < z.radius) near = z.id;
     }
-    // Coming back out of a building you land next to its marker: it only works again once you've stepped off
-    if (store.blockedZone && near !== store.blockedZone) store.blockedZone = null;
-    if (near && near === store.blockedZone) near = null;
     if (near !== store.nearZone && !store.travelling) {
       store.nearZone = near;
       onZoneChange(near);
