@@ -269,6 +269,9 @@ export const COLLIDERS: Box2[] = [
   { x0: -30, x1: 30, z0: STREET_HALF, z1: STREET_HALF + 6 },
   { x0: -30, x1: 30, z0: -STREET_HALF - 6, z1: -STREET_HALF },
   { x0: -24.5, x1: -24, z0: 8, z1: 22, solid: true },
+  // The park is deeper than the buildings beside it: close the gaps behind them
+  { x0: -24.5, x1: -21, z0: PARK.z0 - 2, z1: PARK.z0, solid: true },
+  { x0: -24.5, x1: -21, z0: PARK.z1, z1: PARK.z1 + 2, solid: true },
 ];
 
 /** Seasonal props (Christmas tree, café tables...) collide only while they're out; returns a remover. */
